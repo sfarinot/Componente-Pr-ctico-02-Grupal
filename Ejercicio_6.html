@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Fibonacci y Primos</title>
+</head>
+<body>
+    <h2>Ejercicio 6: Los 10 primeros números de Fibonacci y conteo de primos</h2>
+
+    <script>
+        // Inicio del algoritmo Fibonacci_primos
+
+        // 1. Definir e inicializar variables
+        let a = 1;
+        let b = 1;
+        let c = 0;
+        let i = 1;
+        let contPrimos = 0;
+
+        document.write("<p><b>Los 10 primeros números de Fibonacci son:</b></p>");
+        console.log("Los 10 primeros números de Fibonacci son:");
+
+        // 2. Ciclo Mientras principal para generar los 10 términos
+        while (i <= 10) {
+            // Mostrar el término actual 'a'
+            document.write(a + (i < 10 ? ", " : ""));
+            console.log(a);
+
+            // 3. Verificar si el término actual 'a' es primo
+            if (a > 1) {
+                let divisores = 0;
+                let d = 1;
+
+                // Ciclo Mientras anidado para contar divisores de 'a'
+                while (d <= a) {
+                    if (a % d === 0) { // Equivale a: a MOD d = 0
+                        divisores++;
+                    }
+                    d++; // d = d + 1
+                }
+
+                // Si tiene exactamente 2 divisores (1 y él mismo), es primo
+                if (divisores === 2) {
+                    contPrimos++;
+                }
+            }
+
+            // 4. Avanzar al siguiente término de Fibonacci
+            c = a + b;
+            a = b;
+            b = c;
+            i++; // Incrementar contador principal (i = i + 1)
+        }
+
+        // 5. Mostrar la cantidad total de números primos encontrados
+        document.write("<p>Cantidad de números primos encontrados: <b>" + contPrimos + "</b></p>");
+        console.log("Cantidad de números primos encontrados: " + contPrimos);
+
+        // Fin del algoritmo
+    </script>
+</body>
+</html>

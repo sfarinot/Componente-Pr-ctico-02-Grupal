@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5 - Calcular Potencia</title>
+</head>
+<body>
+    <h2>Ejercicio 5: Potencia A^B con multiplicaciones sucesivas</h2>
+
+    <script>
+        // Inicio del algoritmo Calcular_Potencia
+
+        // 1. Entrada de datos
+        let A = parseFloat(prompt("Ingrese la base (A):"));
+        let B = parseInt(prompt("Ingrese el exponente entero (B):"));
+
+        // 2. Validar división para cero (0 elevado a exponente negativo)
+        if (A === 0 && B < 0) {
+            document.write("<p>Error: No se puede dividir para cero.</p>");
+            console.log("Error: No se puede dividir para cero.");
+        } else {
+            // 3. Inicializar variables
+            let potencia = 1;
+            let i = 1;
+            let expAbs = Math.abs(B); // Valor absoluto del exponente
+
+            // 4. Ciclo Mientras para multiplicar A por sí mismo expAbs veces
+            // (Si B es 0, expAbs es 0, el ciclo no se ejecuta y potencia queda en 1)
+            while (i <= expAbs) {
+                potencia = potencia * A;
+                i++; // Incrementar contador (i = i + 1)
+            }
+
+            // 5. Si el exponente original era negativo, invertir el resultado (1 / potencia)
+            if (B < 0) {
+                potencia = 1 / potencia;
+            }
+
+            // 6. Mostrar resultado en pantalla y en consola
+            document.write("<p>El resultado de <b>" + A + "</b> elevado a <b>" + B + "</b> es: <b>" + potencia + "</b></p>");
+            console.log("El resultado es: " + potencia);
+        }
+
+        // Fin del algoritmo
+    </script>
+</body>
+</html>

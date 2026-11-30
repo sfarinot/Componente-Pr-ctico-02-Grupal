@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Calcular Factorial</title>
+</head>
+<body>
+    <h2>Ejercicio 4: Factorial de un número N</h2>
+
+    <script>
+        // Inicio del algoritmo Calcular_Factorial
+        
+        // 1. Definir e inicializar variables
+        let N = parseInt(prompt("Ingrese un valor entero N (N >= 0):"));
+        let i = 1;
+        let fact = 1;
+
+        // 2. Validar si el número es negativo
+        if (N < 0) {
+            document.write("<p>El factorial no está definido para números negativos.</p>");
+            console.log("El factorial no está definido para numeros negativos.");
+        } else {
+            // 3. Ciclo Mientras para calcular el factorial
+            while (i <= N) {
+                fact = fact * i; // Acumular multiplicación
+                i++;             // Incrementar contador (i = i + 1)
+            }
+
+            // 4. Mostrar el resultado en pantalla y en consola
+            document.write("<p>El factorial de <b>" + N + "</b> es: <b>" + fact + "</b></p>");
+            console.log("El factorial de " + N + " es: " + fact);
+        }
+
+        // Fin del algoritmo
+    </script>
+</body>
+</html>
