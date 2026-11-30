@@ -1,0 +1,63 @@
+<script>
+// Algoritmo que clasifica N enteros para sumar positivos pares 
+// y negativos impares, contar múltiplos de 3 o 5, y comparar signos.
+//Inicializar las variables
+let N=0, num=0, sumaPosPares=0, sumaNegImpares=0, cantMult3o5=0, contPos=0, contNeg=0;
+
+//Validar que N sea mayor que 0
+N= parseInt(prompt("Ingrese la cantidad de números a procesar (N>0): "));
+
+while (N <= 0) {
+    N= parseInt(prompt("Error: El valor de N debe ser > 0. Intente de nuevo: "));
+}
+
+//Inicializar contador del ciclo
+let i=1;
+
+//Ciclo para procesar N números enteros
+while (i <= N){
+    num= parseInt(prompt("Ingrese el número" + i + ": "));
+
+    //Clasificar el número ingresado
+    if (num > 0){
+        contPos++;
+    }
+        if (num > 0 && num % 2 == 0){
+            sumaPosPares = sumaPosPares + num;
+        }
+        else{
+                if (num < 0){
+                    contNeg++;
+
+                    if (num < 0 && num % 2 != 0){
+                        sumaNegImpares = sumaNegImpares + num;
+                    }
+                }
+            }
+        
+
+    //Contar múltiplos de 3 o 5
+    if (num % 3 == 0 || num % 5 == 0){
+        cantMult3o5++;
+    }
+    i++;
+}
+
+document.write("<br>")
+document.write("La suma de los números positivos pares es: " + sumaPosPares + "<br>");
+document.write("La suma de los números negativos impares es: " + sumaNegImpares + "<br>");
+document.write("La cantidad de múltiplos de 3 o 5 es: " + cantMult3o5 + "<br>");
+
+//Comparación entre total de positivos y total de negativos
+if (contPos > contNeg){
+    document.write("Comparación: Positivos > Negativos");
+}
+else{
+    if(contPos < contNeg){
+        document.write("Comparación: Positivos < Negativos");
+    }
+    else{
+        document.write("Comparación: Positivos = Negativos");
+    }
+}
+</script>

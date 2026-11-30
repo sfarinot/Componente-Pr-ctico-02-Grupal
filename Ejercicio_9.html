@@ -1,0 +1,25 @@
+<script>
+    // Definir e inicializar variables
+    let nombre = "";
+    let sueldo = 0, venta = 0, totalVentas = 0;
+    let comision = 0, sueldoTotal = 0;
+    let i = 1;
+
+    nombre = prompt("Ingrese el nombre del vendedor:");
+    sueldo = parseFloat(prompt("Ingrese el sueldo basico:"));
+
+    // Ciclo para ingresar y acumular las 3 ventas
+    do {
+        venta = parseFloat(prompt("Ingrese la venta " + i + ":"));
+        totalVentas = totalVentas + venta;
+        i++;
+    } while (i <= 3);
+
+    comision = totalVentas * 0.10;
+    sueldoTotal = sueldo + comision;
+
+    document.write("Vendedor: " + nombre + "<br>");
+    document.write("Total de ventas: $" + totalVentas + "<br>");
+    document.write("Total de comisiones: $" + comision + "<br>");
+    document.write("Sueldo total: $" + sueldoTotal);
+</script>

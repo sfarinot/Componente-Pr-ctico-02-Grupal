@@ -1,0 +1,71 @@
+<script>
+    // Definir e inicializar variables
+    let N = 0, nota = 0, i = 1;
+    let sumaGeneral = 0, sumaAprobados = 0, sumaReprobados = 0;
+    let cantAprobados = 0, cantReprobados = 0;
+    let mayor = 0, menor = 0;
+    let promGeneral = 0, promAprobados = 0, promReprobados = 0;
+    let porcentajeAprobados = 0;
+
+    N = parseInt(prompt("Ingrese la cantidad de calificaciones (N):"));
+
+    // Ciclo para pedir y procesar las N calificaciones
+    while (i <= N) {
+        nota = parseFloat(prompt("Ingrese la calificación " + i + " (0-20):"));
+
+        // Validar que la nota esté entre 0 y 20
+        while (nota < 0 || nota > 20) {
+            nota = parseFloat(prompt("Nota fuera de rango. Ingrese la calificación " + i + " (0-20):"));
+        }
+
+        sumaGeneral = sumaGeneral + nota;
+
+        // Condición anidada para clasificar aprobados/reprobados y hallar mayor/menor
+        if (i === 1) {
+            mayor = nota;
+            menor = nota;
+        } else {
+            if (nota > mayor) {
+                mayor = nota;
+            }
+            if (nota < menor) {
+                menor = nota;
+            }
+        }
+
+        if (nota >= 14) {
+            sumaAprobados = sumaAprobados + nota;
+            cantAprobados++;
+        } else {
+            sumaReprobados = sumaReprobados + nota;
+            cantReprobados++;
+        }
+
+        i++;
+    }
+
+    // Cálculo de promedios y validación para evitar división por cero
+    promGeneral = sumaGeneral / N;
+
+    if (cantAprobados > 0) {
+        promAprobados = sumaAprobados / cantAprobados;
+    }
+
+    if (cantReprobados > 0) {
+        promReprobados = sumaReprobados / cantReprobados;
+    }
+
+    porcentajeAprobados = (cantAprobados * 100) / N;
+
+    // Salida de resultados
+    document.write("Promedio general: " + promGeneral + "<br>");
+    document.write("Promedio aprobados: " + promAprobados + "<br>");
+    document.write("Promedio reprobados: " + promReprobados + "<br>");
+    document.write("Mayor: " + mayor + ", Menor: " + menor + "<br>");
+
+    if (porcentajeAprobados > 70) {
+        document.write("Resultado: Excelente rendimiento");
+    } else {
+        document.write("Resultado: Debe mejorar");
+    }
+</script>

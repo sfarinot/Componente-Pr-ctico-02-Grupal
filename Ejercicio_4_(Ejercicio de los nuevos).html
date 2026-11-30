@@ -1,0 +1,59 @@
+<script>
+    // Definir e inicializar variables
+    let N = 0, num = 0, i = 1;
+    let sumaPosPares = 0, sumaNegMult3 = 0, contImpMult5 = 0;
+    let especiales = "";
+    let condicionesCumplidas = 0;
+
+    N = parseInt(prompt("Ingrese la cantidad de números (N):"));
+
+    // Ciclo para pedir y analizar los N números distintos de 0
+    while (i <= N) {
+        num = parseInt(prompt("Ingrese el número " + i + " (distinto de 0):"));
+
+        // Validar que el número no sea 0
+        while (num === 0) {
+            num = parseInt(prompt("Error: Debe ser distinto de 0. Ingrese el número " + i + ":"));
+        }
+
+        condicionesCumplidas = 0;
+
+        // Evaluar cada condición por separado
+        if (num > 0 && num % 2 === 0) {
+            sumaPosPares = sumaPosPares + num;
+            condicionesCumplidas++;
+        }
+
+        if (num < 0 && num % 3 === 0) {
+            sumaNegMult3 = sumaNegMult3 + num;
+            condicionesCumplidas++;
+        }
+
+        if (num % 2 !== 0 && num % 5 === 0) {
+            contImpMult5++;
+            condicionesCumplidas++;
+        }
+
+        // Si cumple más de una condición, guardarlo como especial
+        if (condicionesCumplidas > 1) {
+            if (especiales === "") {
+                especiales = "" + num;
+            } else {
+                especiales = especiales + ", " + num;
+            }
+        }
+
+        i++;
+    }
+
+    // Salida de resultados
+    document.write("Positivos Pares: " + sumaPosPares + "<br>");
+    document.write("Negativos x3: " + sumaNegMult3 + "<br>");
+    document.write("Impares x5: " + contImpMult5 + "<br>");
+
+    if (especiales === "") {
+        document.write("Especiales: Ninguno");
+    } else {
+        document.write("Especiales: " + especiales);
+    }
+</script>

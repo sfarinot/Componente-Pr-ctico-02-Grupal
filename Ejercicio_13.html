@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 13: Convertir calificación</title>
+</head>
+<body>
+    <h1>Conversión de calificaciones</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Declaramos las variables.
+        let nota;
+        let contador = 1;
+        let calificacion = "";
+
+        // Ejecutamos el ciclo una vez, como en tu pseudocódigo.
+        while (contador <= 1) {
+            // El enunciado supone una nota entera entre 1 y 20.
+            nota = Number(prompt("Ingrese una nota entre 1 y 20:"));
+
+            // Identificamos la categoría de la nota.
+            if (nota >= 19) {
+                calificacion = "A - SOBRESALIENTE";
+            } else if (nota >= 16) {
+                calificacion = "B - MUY BUENO";
+            } else if (nota >= 13) {
+                calificacion = "C - BUENO";
+            } else if (nota >= 10) {
+                calificacion = "D - REGULAR";
+            } else {
+                calificacion = "E - DEFICIENTE";
+            }
+
+            // Actualizamos el contador para terminar el ciclo.
+            contador = contador + 1;
+        }
+
+        // Mostramos el resultado en la página.
+        document.getElementById("resultado").textContent =
+            "Nota ingresada: " + nota + ". Calificación: " + calificacion;
+    </script>
+</body>
+</html>

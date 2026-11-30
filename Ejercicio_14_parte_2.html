@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 14: Cuatro números perfectos</title>
+</head>
+<body>
+    <h1>Los cuatro primeros números perfectos</h1>
+    <pre id="resultado"></pre>
+
+    <script>
+        // Inicializamos el número que vamos a revisar
+        // y la cantidad de perfectos encontrados.
+        let num = 1;
+        let cantidad = 0;
+        let contador;
+        let suma;
+        let resultados = "";
+
+        // Buscamos hasta encontrar cuatro números perfectos.
+        while (cantidad < 4) {
+            // Reiniciamos estas variables para cada número.
+            contador = 1;
+            suma = 0;
+
+            // Los divisores positivos menores que num
+            // no pueden ser mayores que su mitad.
+            while (contador <= num / 2) {
+                if (num % contador === 0) {
+                    suma = suma + contador;
+                }
+
+                contador = contador + 1;
+            }
+
+            // Si la suma coincide, encontramos un perfecto.
+            if (suma === num) {
+                resultados = resultados + num + "\n";
+                cantidad = cantidad + 1;
+            }
+
+            // Revisamos el siguiente número.
+            num = num + 1;
+        }
+
+        // Mostramos los cuatro números encontrados.
+        document.getElementById("resultado").textContent = resultados;
+    </script>
+</body>
+</html>

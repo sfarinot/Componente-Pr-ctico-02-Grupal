@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Control de Edades</title>
+</head>
+<body>
+    <h2>Ejercicio 2: Control de edades con estadísticas</h2>
+
+    <script>
+        // Inicio del algoritmo Control_Edades
+
+        // 1. Pedir y validar cantidad N usando Mientras (while)
+        let N = parseInt(prompt("Ingrese la cantidad de edades a registrar (N):"));
+        while (isNaN(N) || N <= 0) {
+            N = parseInt(prompt("Error. Ingrese un valor mayor a 0:"));
+        }
+
+        // 2. Inicializar contadores por categoría
+        let ninos = 0;
+        let adolescentes = 0;
+        let adultos = 0;
+        let mayores = 0;
+        let i = 1;
+
+        // 3. Ciclo Mientras principal para pedir N edades válidas
+        while (i <= N) {
+            let edad = parseInt(prompt("Ingrese la edad #" + i + " (entre 1 y 120):"));
+
+            // Validación con condición compuesta usando Mientras
+            while (isNaN(edad) || (edad < 1) || (edad > 120)) {
+                edad = parseInt(prompt("Edad inválida. Ingrese una edad entre 1 y 120 para el registro #" + i + ":"));
+            }
+
+            // Condiciones anidadas para clasificar categorías
+            if (edad < 12) {
+                ninos++;
+            } else {
+                if (edad <= 17) {
+                    adolescentes++;
+                } else {
+                    if (edad <= 59) {
+                        adultos++;
+                    } else {
+                        mayores++;
+                        // Mensaje especial si es mayor de 100
+                        if (edad > 100) {
+                            document.write("<p><i>Aviso (Edad " + edad + "): Edad fuera de rango común</i></p>");
+                            console.log("Aviso (Edad " + edad + "): Edad fuera de rango común");
+                        }
+                    }
+                }
+            }
+
+            i++; // Incrementar contador (i = i + 1)
+        }
+
+        // 4. Cálculos finales (porcentaje de adultos y comparación con menores < 18)
+        let porcAdultos = ((adultos * 100) / N).toFixed(1);
+        let menores = ninos + adolescentes;
+        let masMenores = (menores > adultos) ? "Sí" : "No";
+
+        // 5. Mostrar resultados en pantalla con document.write y en consola
+        document.write("<p><b>Niños: " + ninos + ", Adolescentes: " + adolescentes + ", Adultos: " + adultos + ", Adultos Mayores: " + mayores + "</b></p>");
+        document.write("<p><b>% de adultos = " + porcAdultos + "%</b></p>");
+        document.write("<p><b>Más menores que adultos: " + masMenores + "</b></p>");
+
+        console.log("Niños: " + ninos + ", Adolescentes: " + adolescentes + ", Adultos: " + adultos + ", Adultos Mayores: " + mayores);
+        console.log("% de adultos = " + porcAdultos + "%");
+        console.log("Más menores que adultos: " + masMenores);
+
+        // Fin del algoritmo
+    </script>
+</body>
+</html>

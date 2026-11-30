@@ -1,0 +1,36 @@
+<script>
+    // Definir e inicializar variables
+    let numero = 2, divisor = 0, cantidad = 0;
+    let contador1 = 0, contador2 = 0;
+    let primo = true;
+
+    document.write("Los 10 primeros primos:<br>");
+
+    while (cantidad < 10) {
+        primo = true;
+
+        for (divisor = 2; divisor <= numero - 1; divisor++) {
+            if (numero % divisor == 0) {
+                primo = false;
+            }
+        }
+
+        if (primo) {
+            document.write(numero + "<br>");
+            cantidad++;
+
+            if (numero >= 1 && numero <= 10) {
+                contador1++;
+            }
+
+            if (numero >= 15 && numero <= 25) {
+                contador2++;
+            }
+        }
+
+        numero++;
+    }
+
+    document.write("Primos entre 1 y 10: " + contador1 + "<br>");
+    document.write("Primos entre 15 y 25: " + contador2);
+</script>

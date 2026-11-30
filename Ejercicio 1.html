@@ -1,0 +1,19 @@
+<script>
+//Algoritmo para calcular un número primo
+//Definir las variables
+let num=0, contador=2, residuo=1;
+//Ingreso por teclado
+num= prompt("Ingrese un número que sea > 1: ");
+
+while (contador < num && residuo != 0) {
+    residuo = num % contador;
+    contador++;
+}
+
+if (residuo == 0){
+    document.write("El número ingresado es primo");
+} 
+else {
+    document.write("El número ingresado no es primo");
+}
+</script>

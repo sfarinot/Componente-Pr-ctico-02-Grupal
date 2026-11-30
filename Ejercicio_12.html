@@ -1,0 +1,29 @@
+<script>
+    // Definir e inicializar variables
+    let A = 0, B = 0, P = 0, PO = 1, C = 1;
+    let SS = "", MS = "";
+
+    A = parseInt(prompt("Ingrese el valor de A:"));
+    B = parseInt(prompt("Ingrese el valor de B:"));
+
+    // Ciclo para calcular la suma y multiplicación sucesiva
+    while (C <= B) {
+        P = P + A;
+        PO = PO * A;
+
+        if (C === 1) {
+            SS = "" + A;
+            MS = "" + A;
+        } else {
+            SS = SS + " + " + A;
+            MS = MS + " * " + A;
+        }
+
+        C++;
+    }
+
+    document.write("Suma sucesiva (SS): " + SS + "<br>");
+    document.write("Producto (P): " + P + "<br>");
+    document.write("Multiplicación sucesiva (MS): " + MS + "<br>");
+    document.write("Potencia (PO): " + PO);
+</script>

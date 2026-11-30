@@ -1,0 +1,21 @@
+<script>
+//Algoritmo que permita ingresar un número y mostrar la suma de los pares 
+// y el producto de los impares desde 1 hasta ese número.
+//Inicializar las variables
+let n=0, contador=1,suma=0, producto=1;
+n= prompt("Ingrese un número: ");
+
+//Ciclo para recorrer los números desde 1 hasta n
+while(contador <= 2 * n){
+    //Condición para verificar si el número es par o impar
+    if (contador % 2 == 0){
+        suma = suma + contador;
+    }
+    else{
+        producto = producto * contador;
+    }
+    contador++;
+}
+document.write("La suma de los pares es: ", suma, "<br>");
+document.write("El producto de los impares es: ", producto);
+</script>

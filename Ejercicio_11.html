@@ -1,0 +1,28 @@
+<script>
+    // Definir e inicializar variables
+    let N = 0, MaxV = 0, MinV = 0, C = 0;
+    let s = "n";
+
+    // Ciclo para ingresar números y actualizar el máximo y mínimo hasta presionar 's'
+    while (s.toLowerCase() !== "s") {
+        N = parseInt(prompt("Ingrese un número entero:"));
+        C++;
+
+        if (C === 1) {
+            MaxV = N;
+            MinV = N;
+        } else {
+            if (N > MaxV) {
+                MaxV = N;
+            }
+            if (N < MinV) {
+                MinV = N;
+            }
+        }
+
+        s = prompt("¿Desea salir? Presione (s) para salir o cualquier tecla para continuar:");
+    }
+
+    document.write("El máximo valor ingresado es: " + MaxV + "<br>");
+    document.write("El mínimo valor ingresado es: " + MinV);
+</script>

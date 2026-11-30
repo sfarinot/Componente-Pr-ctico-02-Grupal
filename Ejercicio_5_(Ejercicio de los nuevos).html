@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5: Registro climático avanzado</title>
+</head>
+<body>
+    <h1>Registro climático avanzado</h1>
+    <pre id="resultado"></pre>
+
+    <script>
+        // Solicitamos la cantidad de temperaturas.
+        let N = Number(prompt("Ingrese la cantidad de registros:"));
+
+        // Declaramos e inicializamos las variables.
+        let contador = 1;
+        let temperatura;
+        let suma = 0;
+        let promedio;
+
+        let congelantes = 0;
+        let frias = 0;
+        let templadas = 0;
+        let calurosas = 0;
+        let peligrosas = 0;
+        let extremas = 0;
+
+        let categoria = "";
+        let estado = "";
+        let detalle = "";
+
+        // Revisamos cada temperatura.
+        while (contador <= N) {
+            temperatura = Number(
+                prompt("Ingrese la temperatura " + contador + " en °C:")
+            );
+
+            // Acumulamos las temperaturas para calcular el promedio.
+            suma = suma + temperatura;
+
+            // Clasificamos cada temperatura.
+            if (temperatura < 0) {
+                congelantes = congelantes + 1;
+                categoria = "Congelante";
+            } else if (temperatura <= 15) {
+                frias = frias + 1;
+                categoria = "Frío";
+            } else if (temperatura <= 30) {
+                templadas = templadas + 1;
+                categoria = "Templado";
+            } else if (temperatura <= 40) {
+                calurosas = calurosas + 1;
+                categoria = "Caluroso";
+            } else {
+                peligrosas = peligrosas + 1;
+                categoria = "Peligroso";
+            }
+
+            // Contamos las temperaturas extremas.
+            if (temperatura < 0 || temperatura > 40) {
+                extremas = extremas + 1;
+            }
+
+            // Guardamos la clasificación para mostrarla en la página.
+            detalle = detalle +
+                "Registro " + contador + ": " +
+                temperatura + " °C - " + categoria + "\n";
+
+            contador = contador + 1;
+        }
+
+        // Calculamos el promedio y mostramos los resultados.
+        if (N > 0) {
+            promedio = suma / N;
+
+            // El rango templado utilizado es mayor que 15 y hasta 30.
+            if (promedio <= 15 || promedio > 30) {
+                estado = "Fuera del rango templado";
+            } else {
+                estado = "Dentro del rango templado";
+            }
+
+            document.getElementById("resultado").textContent =
+                detalle + "\n" +
+                "Congelantes: " + congelantes + "\n" +
+                "Frías: " + frias + "\n" +
+                "Templadas: " + templadas + "\n" +
+                "Calurosas: " + calurosas + "\n" +
+                "Peligrosas: " + peligrosas + "\n" +
+                "Temperaturas extremas: " + extremas + "\n" +
+                "Promedio: " + promedio.toFixed(2) + " °C\n" +
+                "Estado: " + estado;
+        } else {
+            document.getElementById("resultado").textContent =
+                "La cantidad de registros debe ser mayor que cero.";
+        }
+    </script>
+</body>
+</html>

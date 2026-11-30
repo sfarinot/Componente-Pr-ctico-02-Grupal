@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 14: Número perfecto</title>
+</head>
+<body>
+    <h1>Número perfecto</h1>
+    <p id="resultado"></p>
+
+    <script>
+        // Declaramos e inicializamos las variables.
+        let num;
+        let contador = 1;
+        let suma = 0;
+        let mensaje = "";
+
+        // Solicitamos el número que vamos a comprobar.
+        num = Number(prompt("Ingrese un número entero positivo:"));
+
+        // Revisamos los posibles divisores menores que el número.
+        while (contador < num) {
+            // Si el residuo es cero, el contador es un divisor.
+            if (num % contador === 0) {
+                suma = suma + contador;
+            }
+
+            // Avanzamos al siguiente número.
+            contador = contador + 1;
+        }
+
+        // Comprobamos si la suma de sus divisores es igual al número.
+        if (suma === num && num > 0) {
+            mensaje = "El número es perfecto.";
+        } else {
+            mensaje = "El número no es perfecto.";
+        }
+
+        // Mostramos el resultado en el navegador.
+        document.getElementById("resultado").textContent =
+            "Número ingresado: " + num +
+            ". Suma de sus divisores menores: " + suma +
+            ". " + mensaje;
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<script>
+    let A = Number(prompt("Ingrese el primer valor"));
+    let B = Number(prompt("Ingrese el segundo valor"));
+
+    let SS = 0;
+    let C = 1;
+    let cadenatexto = "";
+
+    // Sacar valor absoluto de A y B usando solo un "if"
+    let absA = A;
+    if (A < 0) {
+        absA = A * -1;
+    }
+
+    let absB = B;
+    if (B < 0) {
+        absB = B * -1;
+    }
+
+    // Bucle principal
+    while (C <= absB) {
+        if (B > 0) {
+            SS = SS + A;
+        } else {
+            SS = SS - A;
+        }
+
+        // Armar el texto sin usar ConvertirATexto
+        if (C === 1) {
+            cadenatexto = "" + absA;
+        } else {
+            cadenatexto = cadenatexto + " + " + absA;
+        }
+
+        C++;
+    }
+
+    // Salida de resultados
+    document.write("PRODUCTO P = " + A + " * " + B + "<br>");
+
+    if (B === 0 || A === 0) {
+        document.write("SUMA SUCESIVA P = 0<br>");
+    } else {
+        if ((A < 0 && B > 0) || (A > 0 && B < 0)) {
+            document.write("SUMA SUCESIVA P = -(" + cadenatexto + ")<br>");
+        } else {
+            document.write("SUMA SUCESIVA P = " + cadenatexto + "<br>");
+        }
+    }
+
+    document.write("PRODUCTO = " + SS + "; SUMA: " + SS);
+</script>

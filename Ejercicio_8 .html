@@ -1,0 +1,50 @@
+<script>
+    // Definir e inicializar variables
+    let a = 1, b = 1, fib = 0, i = 1, divisor = 0;
+    let cantidad = 0, suma = 0;
+    let promedio = 0;
+    let esPrimo = true;
+
+    document.write("Numeros primos de Fibonacci:<br>");
+
+    // Ciclo para generar los primeros 10 términos de Fibonacci
+    while (i <= 10) {
+        if (i <= 2) {
+            fib = 1;
+        } else {
+            fib = a + b;
+            a = b;
+            b = fib;
+        }
+
+        esPrimo = true;
+
+        if (fib <= 1) {
+            esPrimo = false;
+        } else {
+            divisor = 2;
+
+            // Ciclo para verificar si el término actual es primo
+            while (divisor < fib) {
+                if (fib % divisor == 0) {
+                    esPrimo = false;
+                }
+                divisor++;
+            }
+        }
+
+        if (esPrimo) {
+            document.write(fib + "<br>");
+            suma = suma + fib;
+            cantidad++;
+        }
+
+        i++;
+    }
+
+    promedio = suma / cantidad;
+
+    document.write("Suma: " + suma + "<br>");
+    document.write("Promedio: " + promedio);
+</script>
+
